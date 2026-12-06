@@ -1,0 +1,42 @@
+{
+  "method": "rapidocr_onnx",
+  "scope": "synthetic single-line forms; layout families held out by split; no real-world accuracy claim",
+  "splits": {
+    "development": {
+      "documents": 90,
+      "classification_correct": 90,
+      "exact_fields_correct": 206,
+      "exact_fields_total": 360,
+      "scenario_status_correct": 25,
+      "amount_correct": 0,
+      "amount_applicable": 25,
+      "case_count": 30,
+      "errors": [],
+      "elapsed_seconds": 146.95757540001068
+    },
+    "validation": {
+      "documents": 30,
+      "classification_correct": 30,
+      "exact_fields_correct": 120,
+      "exact_fields_total": 120,
+      "scenario_status_correct": 10,
+      "amount_correct": 9,
+      "amount_applicable": 9,
+      "case_count": 10,
+      "errors": [],
+      "elapsed_seconds": 59.4672900000005
+    },
+    "test": {
+      "documents": 30,
+      "classification_correct": 30,
+      "exact_fields_correct": 119,
+      "exact_fields_total": 120,
+      "scenario_status_correct": 10,
+      "amount_correct": 6,
+      "amount_applicable": 8,
+      "case_count": 10,
+      "errors": [],
+      "elapsed_seconds": 41.945353500021156
+    }
+  }
+}

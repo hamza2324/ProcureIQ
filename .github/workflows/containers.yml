@@ -1,0 +1,26 @@
+name: Container application
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      - run: python scripts/container_smoke.py
+      - name: Verify actual CPU OCR in container
+        run: >-
+          docker compose exec -T api .venv/bin/python -c
+          "from pathlib import Path; from procureiq.extraction import extract;
+          _,_,x=extract(Path('datasets/synthetic/partial_delivery/1-invoice.png').read_bytes(),ocr_enabled=True);
+          assert x['identifier']=='INV-partial_delivery' and x['lines'][0]['quantity']=='100';
+          print('PASS: actual container CPU OCR')"
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down

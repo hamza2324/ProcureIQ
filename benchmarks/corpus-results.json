@@ -1,0 +1,42 @@
+{
+  "method": "native_pdf",
+  "scope": "synthetic single-line forms; layout families held out by split; no real-world accuracy claim",
+  "splits": {
+    "development": {
+      "documents": 90,
+      "classification_correct": 90,
+      "exact_fields_correct": 360,
+      "exact_fields_total": 360,
+      "scenario_status_correct": 30,
+      "amount_correct": 25,
+      "amount_applicable": 25,
+      "case_count": 30,
+      "errors": [],
+      "elapsed_seconds": 1.2829079999937676
+    },
+    "validation": {
+      "documents": 30,
+      "classification_correct": 30,
+      "exact_fields_correct": 120,
+      "exact_fields_total": 120,
+      "scenario_status_correct": 10,
+      "amount_correct": 9,
+      "amount_applicable": 9,
+      "case_count": 10,
+      "errors": [],
+      "elapsed_seconds": 0.5984687000163831
+    },
+    "test": {
+      "documents": 30,
+      "classification_correct": 30,
+      "exact_fields_correct": 120,
+      "exact_fields_total": 120,
+      "scenario_status_correct": 10,
+      "amount_correct": 8,
+      "amount_applicable": 8,
+      "case_count": 10,
+      "errors": [],
+      "elapsed_seconds": 0.5329921999946237
+    }
+  }
+}

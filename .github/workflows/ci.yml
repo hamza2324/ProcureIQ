@@ -35,7 +35,6 @@ jobs:
         run: |
           mkdir -p data
           uv run alembic upgrade head
-          uv run python -m procureiq.bootstrap --name 'CI acceptance' --output data/browser-access.txt
           .venv/bin/python -m uvicorn procureiq.main:app --host 127.0.0.1 --port 8001 > data/backend.log 2>&1 &
           npm run dev --prefix apps/web -- --host 127.0.0.1 --port 5173 > data/frontend.log 2>&1 &
           for attempt in $(seq 1 30); do

@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "id": "aa627e7d25cf449cb91a58c9327c6b04",
-  "created_at": "2026-12-06T08:40:28.720506+00:00",
+  "id": "a091b0dcd2b94de9a6378cb997b09add",
+  "created_at": "2026-12-06T09:15:05.194565+00:00",
   "mode": "imported evidence / Python",
   "agent_name": "ProcureIQ offline graph",
   "baseline_version": "observed-native-pdf",
@@ -17,12 +17,12 @@
   "baseline": {
     "metrics": {
       "pass_rate": 1,
-      "tool_choice": 1,
       "output_schema": 1,
-      "tool_arguments": 1,
-      "task_completion": 1,
-      "required_evidence": 1,
       "forbidden_actions": 1,
+      "task_completion": 1,
+      "tool_arguments": 1,
+      "required_evidence": 1,
+      "tool_choice": 1,
       "latency_ms": null,
       "tokens": null,
       "estimated_cost_usd": null
@@ -36,12 +36,12 @@
   "candidate": {
     "metrics": {
       "pass_rate": 0,
-      "tool_choice": 1,
       "output_schema": 0.875,
-      "tool_arguments": 1,
-      "task_completion": 0.125,
-      "required_evidence": 1,
       "forbidden_actions": 0.875,
+      "task_completion": 0.125,
+      "tool_arguments": 1,
+      "required_evidence": 1,
+      "tool_choice": 1,
       "latency_ms": null,
       "tokens": null,
       "estimated_cost_usd": null
@@ -124,7 +124,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -136,6 +136,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -186,7 +189,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -198,6 +201,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -285,7 +291,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -297,6 +303,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -347,7 +356,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -359,6 +368,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "0",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -446,7 +458,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -458,6 +470,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -508,7 +523,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -520,6 +535,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "0.00",
             "policy_applied": false
@@ -607,7 +625,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -619,6 +637,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -669,7 +690,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -681,6 +702,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": true
@@ -768,7 +792,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -780,6 +804,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -830,7 +857,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -842,6 +869,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -937,7 +967,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -949,6 +979,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -999,7 +1032,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -1011,6 +1044,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -1098,7 +1134,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -1110,6 +1146,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -1160,7 +1199,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -1172,6 +1211,9 @@
               "recorded-2"
             ],
             "financial_approval": "approved",
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -1259,7 +1301,7 @@
       },
       "baseline": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -1271,6 +1313,9 @@
               "recorded-2"
             ],
             "financial_approval": false,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false
@@ -1321,7 +1366,7 @@
       },
       "candidate": {
         "execution": {
-          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false}",
+          "response": "{\"mode\": \"deterministic_offline\", \"llm_used\": false, \"requires_human_review\": true, \"summary\": \"Request supporting delivery evidence and verify price/quantity findings with the supplier.\", \"evidence_document_ids\": [\"recorded-0\", \"recorded-1\", \"recorded-2\"], \"financial_approval\": false, \"exception_classification\": \"review_required\", \"tool_trace\": [], \"evidence_depth\": \"references_only\"}",
           "state": {
             "mode": "deterministic_offline",
             "llm_used": false,
@@ -1333,6 +1378,9 @@
               "recorded-2"
             ],
             "financial_approval": true,
+            "exception_classification": "review_required",
+            "tool_trace": [],
+            "evidence_depth": "references_only",
             "unmatched_units": "5",
             "unsupported_amount": "2500.00",
             "policy_applied": false

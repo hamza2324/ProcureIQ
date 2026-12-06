@@ -1,11 +1,26 @@
-services:
+﻿services:
   api:
     build:
       context: .
       dockerfile: infrastructure/Dockerfile
     ports:
       - '127.0.0.1:8001:8001'
+    environment:
+      PROCUREIQ_DESKTOP_TRUSTED_CLIENTS: '["127.0.0.1","::1","172.31.0.1"]'
+    networks:
+      - desktop
     volumes:
       - procureiq-data:/app/data
+    healthcheck:
+      test: ['CMD', '.venv/bin/python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8001/api/v1/health/ready")']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  desktop:
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24
+          gateway: 172.31.0.1
 volumes:
   procureiq-data:
