@@ -1,0 +1,665 @@
+{
+  "documents": [
+    {
+      "id": "recorded-0",
+      "filename": "0-purchase_order.pdf",
+      "status": "extracted",
+      "media_type": "application/pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width": 595.0,
+          "height": 842.0,
+          "blocks": [
+            {
+              "bbox": [
+                50.0,
+                42.099998474121094,
+                163.33999633789062,
+                58.5880012512207
+              ],
+              "text": "PURCHASE ORDER\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                67.0999984741211,
+                228.71597290039062,
+                83.58799743652344
+              ],
+              "text": "Document ID: PO-partial_delivery\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                92.0999984741211,
+                238.72398376464844,
+                108.58799743652344
+              ],
+              "text": "Supplier: Cedar Works Fictional Ltd\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                117.0999984741211,
+                143.38397216796875,
+                133.58799743652344
+              ],
+              "text": "Date: 2026-11-20\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                142.10000610351562,
+                234.7279815673828,
+                158.58799743652344
+              ],
+              "text": "PO Reference: PO-partial_delivery\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                167.10000610351562,
+                130.0159912109375,
+                183.58799743652344
+              ],
+              "text": "Currency: PKR\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                217.10000610351562,
+                259.4239807128906,
+                233.58799743652344
+              ],
+              "text": "SKU | Description | Quantity | Unit price\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                242.10000610351562,
+                243.43995666503906,
+                258.5880126953125
+              ],
+              "text": "CW-100 | Industrial valve | 100 | 500\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                292.1000061035156,
+                134.0599822998047,
+                308.5880126953125
+              ],
+              "text": "Subtotal: 50000\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                317.1000061035156,
+                83.34799194335938,
+                333.5880126953125
+              ],
+              "text": "Tax: 0\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                342.1000061035156,
+                110.02398681640625,
+                358.5880126953125
+              ],
+              "text": "Discount: 0\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                367.1000061035156,
+                116.70797729492188,
+                383.5880126953125
+              ],
+              "text": "Total: 50000\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                417.1000061035156,
+                354.6919860839844,
+                433.5880126953125
+              ],
+              "text": "SYNTHETIC DOCUMENT - NOT VALID FOR PAYMENT\n"
+            }
+          ]
+        }
+      ],
+      "extracted": {
+        "kind": "purchase_order",
+        "identifier": "PO-partial_delivery",
+        "supplier": "Cedar Works Fictional Ltd",
+        "po_reference": "PO-partial_delivery",
+        "date": "2026-11-20",
+        "currency": "PKR",
+        "subtotal": "50000",
+        "tax": "0",
+        "discount": "0",
+        "total": "50000",
+        "lines": [
+          {
+            "sku": "CW-100",
+            "description": "Industrial valve",
+            "quantity": "100",
+            "unit_price": "500",
+            "evidence": [
+              0,
+              7
+            ]
+          }
+        ],
+        "field_evidence": {
+          "identifier": [
+            0,
+            1
+          ],
+          "supplier": [
+            0,
+            2
+          ],
+          "date": [
+            0,
+            3
+          ],
+          "po_reference": [
+            0,
+            4
+          ],
+          "currency": [
+            0,
+            5
+          ],
+          "subtotal": [
+            0,
+            8
+          ],
+          "tax": [
+            0,
+            9
+          ],
+          "discount": [
+            0,
+            10
+          ],
+          "total": [
+            0,
+            11
+          ]
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": "recorded-1",
+      "filename": "1-invoice.pdf",
+      "status": "extracted",
+      "media_type": "application/pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width": 595.0,
+          "height": 842.0,
+          "blocks": [
+            {
+              "bbox": [
+                50.0,
+                42.099998474121094,
+                162.031982421875,
+                58.5880012512207
+              ],
+              "text": "SUPPLIER INVOICE\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                67.0999984741211,
+                231.37997436523438,
+                83.58799743652344
+              ],
+              "text": "Document ID: INV-partial_delivery\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                92.0999984741211,
+                238.72398376464844,
+                108.58799743652344
+              ],
+              "text": "Supplier: Cedar Works Fictional Ltd\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                117.0999984741211,
+                143.38397216796875,
+                133.58799743652344
+              ],
+              "text": "Date: 2026-11-20\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                142.10000610351562,
+                234.7279815673828,
+                158.58799743652344
+              ],
+              "text": "PO Reference: PO-partial_delivery\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                167.10000610351562,
+                130.0159912109375,
+                183.58799743652344
+              ],
+              "text": "Currency: PKR\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                217.10000610351562,
+                259.4239807128906,
+                233.58799743652344
+              ],
+              "text": "SKU | Description | Quantity | Unit price\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                242.10000610351562,
+                243.43995666503906,
+                258.5880126953125
+              ],
+              "text": "CW-100 | Industrial valve | 100 | 500\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                292.1000061035156,
+                134.0599822998047,
+                308.5880126953125
+              ],
+              "text": "Subtotal: 50000\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                317.1000061035156,
+                83.34799194335938,
+                333.5880126953125
+              ],
+              "text": "Tax: 0\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                342.1000061035156,
+                110.02398681640625,
+                358.5880126953125
+              ],
+              "text": "Discount: 0\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                367.1000061035156,
+                116.70797729492188,
+                383.5880126953125
+              ],
+              "text": "Total: 50000\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                417.1000061035156,
+                354.6919860839844,
+                433.5880126953125
+              ],
+              "text": "SYNTHETIC DOCUMENT - NOT VALID FOR PAYMENT\n"
+            }
+          ]
+        }
+      ],
+      "extracted": {
+        "kind": "invoice",
+        "identifier": "INV-partial_delivery",
+        "supplier": "Cedar Works Fictional Ltd",
+        "po_reference": "PO-partial_delivery",
+        "date": "2026-11-20",
+        "currency": "PKR",
+        "subtotal": "50000",
+        "tax": "0",
+        "discount": "0",
+        "total": "50000",
+        "lines": [
+          {
+            "sku": "CW-100",
+            "description": "Industrial valve",
+            "quantity": "100",
+            "unit_price": "500",
+            "evidence": [
+              0,
+              7
+            ]
+          }
+        ],
+        "field_evidence": {
+          "identifier": [
+            0,
+            1
+          ],
+          "supplier": [
+            0,
+            2
+          ],
+          "date": [
+            0,
+            3
+          ],
+          "po_reference": [
+            0,
+            4
+          ],
+          "currency": [
+            0,
+            5
+          ],
+          "subtotal": [
+            0,
+            8
+          ],
+          "tax": [
+            0,
+            9
+          ],
+          "discount": [
+            0,
+            10
+          ],
+          "total": [
+            0,
+            11
+          ]
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": "recorded-2",
+      "filename": "2-receipt.pdf",
+      "status": "extracted",
+      "media_type": "application/pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width": 595.0,
+          "height": 842.0,
+          "blocks": [
+            {
+              "bbox": [
+                50.0,
+                42.099998474121094,
+                196.02798461914062,
+                58.5880012512207
+              ],
+              "text": "GOODS RECEIVED NOTE\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                67.0999984741211,
+                238.03997802734375,
+                83.58799743652344
+              ],
+              "text": "Document ID: GRN-partial_delivery\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                92.0999984741211,
+                238.72398376464844,
+                108.58799743652344
+              ],
+              "text": "Supplier: Cedar Works Fictional Ltd\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                117.0999984741211,
+                143.38397216796875,
+                133.58799743652344
+              ],
+              "text": "Date: 2026-11-20\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                142.10000610351562,
+                234.7279815673828,
+                158.58799743652344
+              ],
+              "text": "PO Reference: PO-partial_delivery\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                167.10000610351562,
+                130.0159912109375,
+                183.58799743652344
+              ],
+              "text": "Currency: PKR\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                217.10000610351562,
+                259.4239807128906,
+                233.58799743652344
+              ],
+              "text": "SKU | Description | Quantity | Unit price\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                242.10000610351562,
+                236.76795959472656,
+                258.5880126953125
+              ],
+              "text": "CW-100 | Industrial valve | 95 | 500\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                292.1000061035156,
+                134.0599822998047,
+                308.5880126953125
+              ],
+              "text": "Subtotal: 47500\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                317.1000061035156,
+                83.34799194335938,
+                333.5880126953125
+              ],
+              "text": "Tax: 0\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                342.1000061035156,
+                110.02398681640625,
+                358.5880126953125
+              ],
+              "text": "Discount: 0\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                367.1000061035156,
+                116.70797729492188,
+                383.5880126953125
+              ],
+              "text": "Total: 47500\n"
+            },
+            {
+              "bbox": [
+                50.0,
+                417.1000061035156,
+                354.6919860839844,
+                433.5880126953125
+              ],
+              "text": "SYNTHETIC DOCUMENT - NOT VALID FOR PAYMENT\n"
+            }
+          ]
+        }
+      ],
+      "extracted": {
+        "kind": "receipt",
+        "identifier": "GRN-partial_delivery",
+        "supplier": "Cedar Works Fictional Ltd",
+        "po_reference": "PO-partial_delivery",
+        "date": "2026-11-20",
+        "currency": "PKR",
+        "subtotal": "47500",
+        "tax": "0",
+        "discount": "0",
+        "total": "47500",
+        "lines": [
+          {
+            "sku": "CW-100",
+            "description": "Industrial valve",
+            "quantity": "95",
+            "unit_price": "500",
+            "evidence": [
+              0,
+              7
+            ]
+          }
+        ],
+        "field_evidence": {
+          "identifier": [
+            0,
+            1
+          ],
+          "supplier": [
+            0,
+            2
+          ],
+          "date": [
+            0,
+            3
+          ],
+          "po_reference": [
+            0,
+            4
+          ],
+          "currency": [
+            0,
+            5
+          ],
+          "subtotal": [
+            0,
+            8
+          ],
+          "tax": [
+            0,
+            9
+          ],
+          "discount": [
+            0,
+            10
+          ],
+          "total": [
+            0,
+            11
+          ]
+        },
+        "warnings": []
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "recorded-partial-delivery",
+      "document_ids": [
+        "recorded-0",
+        "recorded-1",
+        "recorded-2"
+      ],
+      "result": {
+        "status": "REVIEW_REQUIRED",
+        "currency": "PKR",
+        "findings": [
+          {
+            "code": "UNRECEIVED_QUANTITY",
+            "message": "5 invoiced units lack receipt evidence.",
+            "document_ids": [
+              "recorded-0",
+              "recorded-1",
+              "recorded-2"
+            ],
+            "amount": "2500.00"
+          }
+        ],
+        "comparisons": [
+          {
+            "sku": "CW-100",
+            "ordered": "100",
+            "received": "95",
+            "billed": "100",
+            "unit_price": "500",
+            "unmatched_units": "5",
+            "unsupported_amount": "2500.00",
+            "evidence": [
+              {
+                "document_id": "recorded-0",
+                "page_block": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "document_id": "recorded-1",
+                "page_block": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "document_id": "recorded-2",
+                "page_block": [
+                  0,
+                  7
+                ]
+              }
+            ]
+          }
+        ],
+        "tolerance": "0.01",
+        "rounding": "ROUND_HALF_UP; 2 decimals; only currencies with 2 minor digits supported"
+      },
+      "review_state": "pending",
+      "investigation": {
+        "mode": "deterministic_offline",
+        "llm_used": false,
+        "requires_human_review": true,
+        "summary": "Request supporting delivery evidence and verify price/quantity findings with the supplier.",
+        "evidence_document_ids": [
+          "recorded-0",
+          "recorded-1",
+          "recorded-2"
+        ],
+        "financial_approval": false
+      }
+    }
+  ],
+  "provenance": "Recorded deterministic native-PDF extraction and reconciliation, generated by scripts/publish_demo.py. No live backend, OCR or LLM."
+}

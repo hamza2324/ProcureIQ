@@ -11,3 +11,6 @@ data/
 node_modules/
 dist/
 *.egg-info/
+test-results/
+playwright-report/
+*.tsbuildinfo
