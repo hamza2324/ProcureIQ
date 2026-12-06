@@ -59,3 +59,6 @@ checks and reproducible dependency management. Verified nine foundation tests an
 97% statement coverage; document AI and reconciliation are planned work.
 
 Do not advertise the intended full platform or target extraction accuracy as achieved.
+
+Remote update: repository publication verified and foundation CI run 47625944674
+passed on Ubuntu. No release or Pages deployment. See VERIFICATION.md for evidence.

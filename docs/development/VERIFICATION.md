@@ -34,3 +34,15 @@ installed packages were inventoried in dependency-licenses.json; dependencies us
 permissive licenses plus certifi's MPL-2.0. Dependencies are referenced, not vendored.
 No model or dataset license issues apply because none are included. Comprehensive
 vulnerability scanning and release license review remain pending.
+
+## Remote publication verification
+
+Repository created and pushed: https://github.com/hamza2324/ProcureIQ.
+Foundation CI run 47625944674 passed on Ubuntu: locked install, Ruff lint/format,
+nine tests with coverage gate, and package build. Verified using
+`gh run watch 47625944674 --repo hamza2324/ProcureIQ --exit-status` (exit 0).
+Run: https://github.com/hamza2324/ProcureIQ/actions/runs/47625944674.
+GitHub reports a Node 20 deprecation annotation for checkout@v4/setup-uv@v6;
+the runner used Node 24 successfully. Upgrade these actions in future maintenance.
+No release or Pages deployment exists. Three initial logical commits were pushed;
+this verification note follows as a documentation-only commit.

@@ -57,3 +57,7 @@ Read the original master prompt before extending the feature contracts.
 
 Preserve working foundation modules. Add coherent modules and commit verified
 increments. Never mark OCR, AI, or tenant isolation complete from a stub or UI alone.
+
+Publication update: public repository created and pushed. GitHub Actions foundation
+run 47625944674 passed on Ubuntu (lint, format, nine tests, package build).
+No release or Pages deployment. Working foundation is ready for continuation.
