@@ -25,7 +25,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title="ProcureIQ",
         version="0.1.0.dev0",
         lifespan=lifespan,
-        description="Foundation API. Procurement workflows are under implementation.",
+        description="Native-PDF procurement reconciliation, source evidence and controlled human review. Live AI and OCR are not enabled.",
     )
     app.include_router(router(engine, settings))
     app.add_middleware(
