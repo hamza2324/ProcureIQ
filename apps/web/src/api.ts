@@ -66,8 +66,9 @@ export async function api<T>(
   }
   const r = await fetch(base + path, {
     ...options,
+    credentials: "include",
     headers: {
-      Authorization: `Bearer ${key}`,
+      ...(key === "desktop" ? {} : { Authorization: `Bearer ${key}` }),
       ...(options.body instanceof FormData
         ? {}
         : { "Content-Type": "application/json" }),
@@ -106,7 +107,8 @@ export async function blob(path: string, key: string) {
     );
   }
   const r = await fetch(base + path, {
-    headers: { Authorization: `Bearer ${key}` },
+    credentials: "include",
+    headers: key === "desktop" ? {} : { Authorization: `Bearer ${key}` },
   });
   if (!r.ok) throw Error(`Download failed (${r.status})`);
   return r.blob();

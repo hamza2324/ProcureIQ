@@ -488,3 +488,24 @@ summary:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+.case form label,
+form.case label {
+  display: block;
+  margin: 1rem 0;
+}
+form.case input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+}
+.quote-choice {
+  display: block;
+  padding: 0.7rem;
+}
+.quote-choice input {
+  margin-right: 0.7rem;
+}
+aside {
+  overflow-y: auto;
+}

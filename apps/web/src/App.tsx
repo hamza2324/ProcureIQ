@@ -6,9 +6,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
+
 import {
   Leaf,
   Files,
@@ -20,6 +18,7 @@ import {
 import * as pdfjs from "pdfjs-dist";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "./App.css";
+import Operations from "./Operations";
 
 pdfjs.GlobalWorkerOptions.workerSrc = worker;
 const cache = new QueryClient();
@@ -116,7 +115,10 @@ function Viewer({
       </section>
       <section>
         <h3>Extracted record</h3>
-        <span className="badge">Native PDF rules · no LLM</span>
+        <span className="badge">
+          {doc.extracted.method === "rapidocr_onnx" ? "CPU OCR" : "Native PDF"}{" "}
+          · no LLM
+        </span>
         <dl>
           {Object.entries(doc.extracted)
             .filter(
@@ -316,8 +318,19 @@ function Workspace({ access, logout }: { access: string; logout: () => void }) {
             e.target.value = "";
           }}
         />
-        <small>Scans are retained for review; OCR is not enabled.</small>
+        <small>Scanned PDFs and images use local CPU OCR when needed.</small>
       </label>
+      <button
+        disabled={busy || access === "recorded-demo"}
+        onClick={() =>
+          void act(
+            () => api("/samples/partial-delivery", access, { method: "POST" }),
+            "Sample purchase order, invoice and receipt loaded.",
+          )
+        }
+      >
+        Load sample case
+      </button>
       <div className="toolbar">
         <input
           aria-label="Find a document"
@@ -383,6 +396,21 @@ function Workspace({ access, logout }: { access: string; logout: () => void }) {
                         {d.extracted.identifier || d.filename}
                       </button>
                       <small>{d.filename}</small>
+                      <button
+                        className="text"
+                        disabled={busy || access === "recorded-demo"}
+                        onClick={() =>
+                          void act(
+                            () =>
+                              api(`/documents/${d.id}/reprocess`, access, {
+                                method: "POST",
+                              }),
+                            "Reprocessing queued. Open Jobs to follow progress.",
+                          )
+                        }
+                      >
+                        Reprocess
+                      </button>
                     </td>
                     <td>{d.extracted.kind.replaceAll("_", " ")}</td>
                     <td>{d.extracted.supplier || "Not extracted"}</td>
@@ -583,6 +611,18 @@ function Workspace({ access, logout }: { access: string; logout: () => void }) {
             <ShieldCheck size={18} />
             Audit history
           </NavLink>
+          {[
+            "jobs",
+            "suppliers",
+            "policies",
+            "quotations",
+            "reports",
+            "evaluation",
+          ].map((section) => (
+            <NavLink key={section} to={"/app/" + section}>
+              {section[0].toUpperCase() + section.slice(1)}
+            </NavLink>
+          ))}
           <NavLink to="/app/settings">Capabilities & settings</NavLink>
         </nav>
         <button className="lock" onClick={logout}>
@@ -609,6 +649,20 @@ function Workspace({ access, logout }: { access: string; logout: () => void }) {
           </p>
         )}
         <Routes>
+          {[
+            "jobs",
+            "suppliers",
+            "policies",
+            "quotations",
+            "reports",
+            "evaluation",
+          ].map((section) => (
+            <Route
+              key={section}
+              path={"/app/" + section}
+              element={<Operations kind={section} access={access} />}
+            />
+          ))}
           <Route
             path="/app"
             element={
@@ -655,9 +709,9 @@ function Workspace({ access, logout }: { access: string; logout: () => void }) {
                   </div>
                 </article>
                 <p className="warning">
-                  Development application. Extraction currently supports labeled
-                  native PDFs with pipe-separated item rows. Scans and other
-                  layouts need manual review.
+                  Native PDFs and scanned images are processed locally.
+                  Unrecognized fields and unsupported layouts require review;
+                  source values are never invented.
                 </p>
               </>
             }
@@ -679,14 +733,16 @@ function Workspace({ access, logout }: { access: string; logout: () => void }) {
                 </p>
                 <h2>Still in development</h2>
                 <p>
-                  OCR, Docling, arbitrary layouts, live multimodal inference,
-                  fuzzy matching, persistent jobs, policies, suppliers,
-                  quotation comparison, evaluation lab and ERP connectors.
+                  General arbitrary-layout extraction, live multimodal models,
+                  production identity management and vendor-specific ERP
+                  connectors. CPU OCR, processing jobs, supplier records, policy
+                  versions, quotation comparison and reports are available in
+                  the navigation.
                 </p>
                 <p>
-                  Keys stay in memory and clear on reload or lock. No paid
-                  provider is configured. This app does not approve financial
-                  transactions.
+                  Desktop sessions use a private HttpOnly cookie and expire
+                  automatically. No paid provider is configured. This app does
+                  not approve financial transactions.
                 </p>
               </>
             }
@@ -753,22 +809,34 @@ function Audit({ access }: { access: string }) {
     </>
   );
 }
-const schema = z.object({
-  key: z
-    .string()
-    .min(20, "Enter the access key generated by the local operator."),
-});
 function Application() {
   const [access, setAccess] = useState("");
   const [error, setError] = useState("");
-  const form = useForm({
-    resolver: zodResolver(schema),
-    defaultValues: { key: "" },
-  });
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    api("/me", "desktop")
+      .then(() => setAccess("desktop"))
+      .catch(() => {});
+  }, []);
+  async function enter() {
+    setBusy(true);
+    setError("");
+    try {
+      await api("/auth/desktop", "desktop", { method: "POST" });
+      setAccess("desktop");
+      location.hash = "/app";
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   return access ? (
     <Workspace
       access={access}
       logout={() => {
+        if (access !== "recorded-demo")
+          void api("/auth/logout", "desktop", { method: "POST" });
         setAccess("");
         cache.clear();
       }}
@@ -778,23 +846,32 @@ function Application() {
       <nav>
         <span className="brand">
           <Leaf />
-          Procure<span>IQ</span>
+          ProcureIQ
         </span>
         <a href="https://github.com/hamza2324/ProcureIQ">View source</a>
       </nav>
       <section className="hero">
-        <p className="eyebrow">
-          PROCUREMENT INTELLIGENCE, GROUNDED IN EVIDENCE
-        </p>
+        <p className="eyebrow">EVIDENCE BEFORE DECISIONS</p>
         <h1>
           Every document understood.
           <br />
           <em>Every discrepancy explained.</em>
         </h1>
         <p>
-          Reconcile what you ordered, what arrived, and what was billed. Keep
-          the source evidence close and the final decision in human hands.
+          Upload procurement documents, compare orders and receipts, investigate
+          differences, and record your review.
         </p>
+        <div className="login">
+          <h2>Your procurement workspace</h2>
+          <p>
+            No access key, account or password needed on this computer. Your
+            documents stay in your local workspace.
+          </p>
+          <button disabled={busy} onClick={() => void enter()}>
+            {busy ? "Opening workspace..." : "Open workspace"}
+          </button>
+          {error && <p role="alert">{error}</p>}
+        </div>
         <button
           onClick={() => {
             setAccess("recorded-demo");
@@ -803,44 +880,6 @@ function Application() {
         >
           Explore recorded synthetic case
         </button>
-        <div className="login">
-          <h2>Open your local workspace</h2>
-          <p>
-            Generate a workspace key using the documented local provisioning
-            command. Public registration is not enabled.
-          </p>
-          <form
-            onSubmit={form.handleSubmit(async (v) => {
-              try {
-                await api("/me", v.key);
-                setAccess(v.key);
-                if (!location.hash.startsWith("#/app")) location.hash = "/app";
-                form.reset();
-              } catch (e) {
-                setError((e as Error).message);
-              }
-            })}
-          >
-            <label>
-              Workspace access key
-              <input
-                type="password"
-                autoComplete="off"
-                {...form.register("key")}
-              />
-            </label>
-            {form.formState.errors.key && (
-              <p role="alert">{form.formState.errors.key.message}</p>
-            )}
-            {error && <p role="alert">{error}</p>}
-            <button disabled={form.formState.isSubmitting}>
-              {form.formState.isSubmitting ? "Connecting…" : "Open workspace"}
-            </button>
-          </form>
-        </div>
-        <p className="muted">
-          Development application · Native PDF rules · Live AI disabled
-        </p>
       </section>
     </div>
   );
