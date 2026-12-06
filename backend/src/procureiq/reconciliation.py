@@ -4,12 +4,14 @@ import re
 from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 
+from procureiq.matching import propose_lines
+
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]", "", (value or "").lower())
 
 
-def reconcile(documents, tolerance=Decimal("0.01")):
+def reconcile(documents, tolerance=Decimal("0.01"), price_tolerance=None):
     findings, comparisons = [], []
     groups = defaultdict(list)
     for doc in documents:
@@ -154,7 +156,9 @@ def reconcile(documents, tolerance=Decimal("0.01")):
                 )
             for doc, line in kinds["invoice"]:
                 difference = Decimal(line["unit_price"]) - price
-                if abs(difference) > tolerance:
+                if abs(difference) > (
+                    price_tolerance if price_tolerance is not None else tolerance
+                ):
                     finding(
                         "PRICE_VARIANCE",
                         "Invoice unit price differs from order.",
@@ -170,4 +174,16 @@ def reconcile(documents, tolerance=Decimal("0.01")):
         "comparisons": comparisons,
         "tolerance": str(tolerance),
         "rounding": "ROUND_HALF_UP; 2 decimals; only currencies with 2 minor digits supported",
+        "matching_candidates": [
+            {
+                "document_id": doc.id,
+                "proposals": propose_lines(po.extracted["lines"], doc.extracted["lines"]),
+            }
+            for doc in documents
+            if doc.extracted["kind"] != "purchase_order"
+            and any(
+                normalize(l["sku"]) not in {normalize(p["sku"]) for p in po.extracted["lines"]}
+                for l in doc.extracted["lines"]
+            )
+        ],
     }

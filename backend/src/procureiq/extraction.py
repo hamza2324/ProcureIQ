@@ -38,7 +38,7 @@ class Extracted(BaseModel):
     warnings: list[str] = []
 
 
-def extract(content: bytes):
+def extract(content: bytes, ocr_enabled=False):
     if not content or len(content) > MAX_BYTES:
         raise ValueError("File must be nonempty and at most 10 MiB")
     pages = []
@@ -53,6 +53,14 @@ def extract(content: bytes):
                     for block in page.get_text("blocks"):
                         if block[6] == 0:
                             blocks.append({"bbox": list(block[:4]), "text": block[4]})
+                    if not blocks and ocr_enabled:
+                        from procureiq.ocr import recognize
+
+                        if page.rect.width * page.rect.height * 4 > 20_000_000:
+                            raise ValueError("Rendered PDF page exceeds OCR pixel budget")
+                        blocks = recognize(
+                            page.get_pixmap(matrix=pymupdf.Matrix(2, 2)).tobytes("png"), scale=2
+                        )
                     pages.append(
                         {
                             "page": page.number + 1,
@@ -71,6 +79,10 @@ def extract(content: bytes):
                 image.verify()
                 media = "image/png" if image.format == "PNG" else "image/jpeg"
                 pages = [{"page": 1, "width": image.width, "height": image.height, "blocks": []}]
+            if ocr_enabled:
+                from procureiq.ocr import recognize
+
+                pages[0]["blocks"] = recognize(content)
         except (OSError, Image.DecompressionBombError) as exc:
             raise ValueError("Malformed or oversized image") from exc
     else:
@@ -84,7 +96,7 @@ def extract(content: bytes):
         ("SUPPLIER INVOICE", "invoice"),
         ("SUPPLIER QUOTATION", "quotation"),
     ]:
-        if heading in text.upper():
+        if re.sub(r"\s+", "", heading) in re.sub(r"\s+", "", text.upper()):
             result.kind = kind
             break
     labels = {
@@ -102,7 +114,8 @@ def extract(content: bytes):
         for bi, block in enumerate(page["blocks"]):
             for row in block["text"].splitlines():
                 for label, field in labels.items():
-                    match = re.fullmatch(re.escape(label) + r":\s*(.+)", row.strip(), re.IGNORECASE)
+                    label_pattern = r"\s*".join(re.escape(part) for part in label.split())
+                    match = re.fullmatch(label_pattern + r":\s*(.+)", row.strip(), re.IGNORECASE)
                     if match:
                         try:
                             value = (
@@ -143,4 +156,15 @@ def extract(content: bytes):
         result.warnings.append("OCR required; native text unavailable")
     if not result.lines:
         result.warnings.append("No supported line-item rows; manual extraction required")
-    return media, pages, result.model_dump(mode="json")
+    if result.kind == "unknown":
+        result.warnings.append("Document classification requires review")
+    for required in ["identifier", "supplier", "currency", "po_reference"]:
+        if getattr(result, required) is None:
+            result.warnings.append(f"Missing {required}; review required")
+    output = result.model_dump(mode="json")
+    output["method"] = (
+        "rapidocr_onnx"
+        if any(b.get("method") == "rapidocr_onnx" for p in pages for b in p["blocks"])
+        else "native_pdf"
+    )
+    return media, pages, output

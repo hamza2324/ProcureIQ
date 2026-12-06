@@ -1,8 +1,11 @@
 import hashlib
-from pathlib import PurePath
+import io
+from decimal import Decimal
+from pathlib import Path, PurePath
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+import httpx
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
@@ -12,6 +15,8 @@ from sqlalchemy.orm import Session
 
 from procureiq.extraction import MAX_BYTES, Extracted, extract
 from procureiq.investigation import investigate
+from procureiq.operations import Resource, operations_router, policy_findings
+from procureiq.providers import TextProvider
 from procureiq.reconciliation import reconcile
 from procureiq.records import AccessKey, AuditEvent, Case, Document
 from procureiq.storage import LocalStorage
@@ -31,7 +36,7 @@ class CorrectionInput(BaseModel):
     note: str = Field(min_length=1, max_length=2000)
 
 
-def router(engine, settings):
+def router(engine, settings, desktop):
     api = APIRouter(prefix="/api/v1")
     bearer = HTTPBearer(auto_error=False)
     storage = LocalStorage(settings.storage_root)
@@ -41,9 +46,14 @@ def router(engine, settings):
             yield db
 
     def access(
-        credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db=Depends(session)
+        request: Request,
+        credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+        db=Depends(session),
     ):
         if credentials is None:
+            local = desktop.resolve(request)
+            if local:
+                return local
             raise HTTPException(401, "Access key required")
         key = db.get(AccessKey, hashlib.sha256(credentials.credentials.encode()).hexdigest())
         if not key:
@@ -117,7 +127,7 @@ def router(engine, settings):
         ):
             raise HTTPException(409, "Exact duplicate file in this workspace")
         try:
-            media, pages, extracted = extract(content)
+            media, pages, extracted = extract(content, ocr_enabled=settings.ocr_enabled)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         storage.put(content)
@@ -144,6 +154,28 @@ def router(engine, settings):
     @api.get("/documents/{identifier}")
     def document(identifier: str, key=Depends(access), db=Depends(session)):
         return doc_json(owned(db, Document, identifier, key))
+
+    @api.post("/samples/partial-delivery")
+    def sample(key=Depends(access), db=Depends(session)):
+        require(key, {"administrator", "analyst"})
+        root = Path(__file__).resolve().parents[3] / "datasets/synthetic/partial_delivery"
+        records = []
+        for path in sorted(root.glob("*.pdf")):
+            content = path.read_bytes()
+            digest = hashlib.sha256(content).hexdigest()
+            existing = db.scalar(
+                select(Document).where(
+                    Document.workspace_id == key.workspace_id, Document.sha256 == digest
+                )
+            )
+            records.append(
+                doc_json(existing)
+                if existing
+                else upload(UploadFile(filename=path.name, file=io.BytesIO(content)), key, db)
+            )
+        if len(records) != 3:
+            raise HTTPException(503, "Sample documents are not available")
+        return records
 
     @api.get("/documents/{identifier}/original")
     def original(identifier: str, key=Depends(access), db=Depends(session)):
@@ -210,8 +242,25 @@ def router(engine, settings):
         if len(set(body.document_ids)) != len(body.document_ids):
             raise HTTPException(422, "Repeated document selection")
         docs = [owned(db, Document, i, key) for i in body.document_ids]
+        policy = db.scalar(
+            select(Resource)
+            .where(Resource.workspace_id == key.workspace_id, Resource.kind == "policy")
+            .order_by(Resource.created_at.desc())
+            .limit(1)
+        )
         case = Case(
-            workspace_id=key.workspace_id, document_ids=body.document_ids, result=reconcile(docs)
+            workspace_id=key.workspace_id,
+            document_ids=body.document_ids,
+            result=policy_findings(
+                reconcile(
+                    docs,
+                    price_tolerance=Decimal(policy.payload["price_tolerance"])
+                    if policy
+                    else Decimal("0.01"),
+                ),
+                docs,
+                policy,
+            ),
         )
         db.add(case)
         db.flush()
@@ -220,13 +269,38 @@ def router(engine, settings):
         return case_json(case)
 
     @api.post("/cases/{identifier}/investigate")
-    def investigation(identifier: str, key=Depends(access), db=Depends(session)):
+    def investigation(
+        identifier: str, live: bool = False, key=Depends(access), db=Depends(session)
+    ):
         require(key, {"administrator", "analyst", "reviewer"})
         case = owned(db, Case, identifier, key)
         if case.review_state == "stale_requires_recalculation":
             raise HTTPException(409, "Recalculate this case after document corrections")
-        case.investigation = investigate(case.result)
-        audit(db, key, "case.investigated", {"case_id": case.id, "mode": "deterministic_offline"})
+        if live:
+            if not settings.live_ai_enabled:
+                raise HTTPException(409, "Live inference is disabled by the operator")
+            try:
+                case.investigation = TextProvider(
+                    settings.provider_url,
+                    settings.provider_model,
+                    settings.provider_api_key,
+                    enabled=True,
+                ).recommend(case.result)
+            except (ValueError, KeyError, httpx.HTTPError) as exc:
+                raise HTTPException(
+                    502, "Provider returned an invalid or ungrounded recommendation"
+                ) from exc
+        else:
+            snapshot = [
+                {"id": d.id, "extracted": d.extracted, "pages": d.pages}
+                for d in [owned(db, Document, i, key) for i in case.document_ids]
+            ]
+            policy_id = case.result.get("policy_version")
+            policy = owned(db, Resource, policy_id, key).payload if policy_id else None
+            case.investigation = investigate(case.result, snapshot, [policy] if policy else [])
+        audit(
+            db, key, "case.investigated", {"case_id": case.id, "mode": case.investigation["mode"]}
+        )
         db.commit()
         return case_json(case)
 
@@ -235,7 +309,23 @@ def router(engine, settings):
         require(key, {"administrator", "reviewer", "analyst"})
         case = owned(db, Case, identifier, key)
         previous = case.result
-        case.result = reconcile([owned(db, Document, i, key) for i in case.document_ids])
+        docs = [owned(db, Document, i, key) for i in case.document_ids]
+        policy = db.scalar(
+            select(Resource)
+            .where(Resource.workspace_id == key.workspace_id, Resource.kind == "policy")
+            .order_by(Resource.created_at.desc())
+            .limit(1)
+        )
+        case.result = policy_findings(
+            reconcile(
+                docs,
+                price_tolerance=Decimal(policy.payload["price_tolerance"])
+                if policy
+                else Decimal("0.01"),
+            ),
+            docs,
+            policy,
+        )
         case.review_state = "pending"
         case.investigation = {}
         audit(
@@ -289,4 +379,5 @@ def router(engine, settings):
             )
         ]
 
+    api.include_router(operations_router(engine, access, require, owned))
     return api

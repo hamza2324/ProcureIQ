@@ -196,3 +196,148 @@ def test_generated_scenarios(app_client, tmp_path, name):
         assert (
             case["result"]["comparisons"][0]["unsupported_amount"] == expected["unsupported_amount"]
         )
+
+
+def test_desktop_session_requires_no_key_and_blocks_cross_origin(app_client):
+    client, _headers, _other, engine = app_client
+    assert (
+        client.post("/api/v1/auth/desktop", headers={"Origin": "https://evil.example"}).status_code
+        == 403
+    )
+    response = client.post("/api/v1/auth/desktop", headers={"Origin": "http://localhost:5173"})
+    assert response.status_code == 200 and "HttpOnly" in response.headers["set-cookie"]
+    assert client.get("/api/v1/me").json()["workspace_id"] == "desktop-local"
+    assert client.get("/api/v1/documents").status_code == 200
+    assert client.post("/api/v1/auth/logout").status_code == 200
+    assert client.get("/api/v1/documents").status_code == 401
+    with TestClient(
+        create_app(Settings(database_url=str(engine.url), desktop_mode=False))
+    ) as secure:
+        assert secure.post("/api/v1/auth/desktop").status_code == 403
+    with TestClient(
+        create_app(Settings(database_url=str(engine.url))), client=("203.0.113.5", 12345)
+    ) as remote:
+        assert remote.post("/api/v1/auth/desktop").status_code == 403
+
+
+def test_suppliers_policy_exports_and_queue(app_client):
+    import time
+
+    client, headers, other, _ = app_client
+    supplier = {
+        "name": "Cedar Works Fictional Ltd",
+        "tax_id": "SYNTHETIC-123",
+        "aliases": ["Cedar Works"],
+    }
+    assert client.post("/api/v1/suppliers", headers=headers, json=supplier).status_code == 201
+    assert client.post("/api/v1/suppliers", headers=headers, json=supplier).status_code == 409
+    assert len(client.get("/api/v1/suppliers", headers=headers).json()) == 1
+    assert client.get("/api/v1/suppliers", headers=other).json() == []
+    policy = {
+        "name": "Review threshold",
+        "max_invoice_amount": "100",
+        "allowed_currencies": ["USD"],
+        "price_tolerance": "0.01",
+        "approved_suppliers": ["Another supplier"],
+    }
+    saved = client.post("/api/v1/policies", headers=headers, json=policy)
+    assert saved.status_code == 201, saved.text
+    assert (
+        client.post(
+            "/api/v1/policies", headers=headers, json={**policy, "allowed_currencies": ["INVALID"]}
+        ).status_code
+        == 422
+    )
+    po = upload(client, headers, "purchase_order", 100, identifier="PO-1")
+    invoice = upload(client, headers, "invoice", 100)
+    receipt = upload(client, headers, "receipt", 100)
+    case = client.post(
+        "/api/v1/cases",
+        headers=headers,
+        json={"document_ids": [po["id"], invoice["id"], receipt["id"]]},
+    ).json()
+    assert case["result"]["policy_version"] == saved.json()["id"]
+    assert len([f for f in case["result"]["findings"] if f["code"] == "POLICY_REVIEW"]) == 3
+    csv = client.get(f"/api/v1/cases/{case['id']}/export/csv", headers=headers)
+    assert csv.status_code == 200 and "unsupported_amount" in csv.text
+    pdf = client.get(f"/api/v1/cases/{case['id']}/export/pdf", headers=headers)
+    assert pdf.content.startswith(b"%PDF-")
+    assert client.get(f"/api/v1/cases/{case['id']}/export/pdf", headers=other).status_code == 404
+    assert client.get(f"/api/v1/cases/{case['id']}/export/xlsx", headers=headers).status_code == 422
+    assert client.get("/api/v1/evaluation", headers=headers).status_code == 200
+    response = client.post(f"/api/v1/documents/{invoice['id']}/reprocess", headers=headers)
+    assert response.status_code == 202, response.text
+    identifier = response.json()["id"]
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        jobs = client.get("/api/v1/jobs", headers=headers).json()
+        job = next(j for j in jobs if j["id"] == identifier)
+        if job["status"] in {"succeeded", "failed"}:
+            break
+        time.sleep(0.1)
+    assert job["status"] == "succeeded", job
+    assert client.get("/api/v1/jobs", headers=other).json() == []
+    assert client.post(f"/api/v1/jobs/{identifier}/retry", headers=headers).status_code == 409
+    assert (
+        client.post(f"/api/v1/cases/{case['id']}/investigate", headers=headers).status_code == 409
+    )
+    assert (
+        client.post(f"/api/v1/cases/{case['id']}/recalculate", headers=headers).status_code == 200
+    )
+
+
+def test_actual_scan_ocr_reconciliation(app_client):
+    client, headers, _, _ = app_client
+    ids = []
+    for path in sorted(Path("datasets/synthetic/partial_delivery").glob("*.png")):
+        response = client.post(
+            "/api/v1/documents",
+            headers=headers,
+            files={"file": (path.name, path.read_bytes(), "image/png")},
+        )
+        assert response.status_code == 201, response.text
+        doc = response.json()
+        assert doc["extracted"]["method"] == "rapidocr_onnx"
+        assert doc["extracted"]["lines"] and doc["pages"][0]["blocks"][0]["bbox"]
+        ids.append(doc["id"])
+    result = client.post("/api/v1/cases", headers=headers, json={"document_ids": ids}).json()[
+        "result"
+    ]
+    assert result["comparisons"][0]["unmatched_units"] == "5"
+    assert result["comparisons"][0]["unsupported_amount"] == "2500.00"
+
+
+def test_quotation_comparison_persists_and_validates(app_client):
+    client, headers, other, _ = app_client
+    ids = []
+    for i, price in enumerate([500, 450]):
+        content = fixtures.pdf_bytes("invoice", f"QUOTE-{i}", "RFQ-1", 100, price)
+        import pymupdf
+
+        with pymupdf.open(stream=content, filetype="pdf") as pdf:
+            page = pdf[0]
+            page.add_redact_annot(pymupdf.Rect(40, 30, 400, 65), fill=(1, 1, 1))
+            page.apply_redactions()
+            page.insert_text((50, 55), "SUPPLIER QUOTATION", fontsize=12)
+            content = pdf.tobytes()
+        response = client.post(
+            "/api/v1/documents", headers=headers, files={"file": ("quote.pdf", content)}
+        )
+        assert response.status_code == 201, response.text
+        ids.append(response.json()["id"])
+    result = client.post("/api/v1/quotations/compare", headers=headers, json={"document_ids": ids})
+    assert result.status_code == 200, result.text
+    assert result.json()["rows"][0]["quoted_total"] == "45000"
+    assert result.json()["automatic_award"] is False
+    assert (
+        client.post(
+            "/api/v1/quotations/compare", headers=other, json={"document_ids": ids}
+        ).status_code
+        == 404
+    )
+    assert (
+        client.post(
+            "/api/v1/quotations/compare", headers=headers, json={"document_ids": [ids[0], ids[0]]}
+        ).status_code
+        == 422
+    )

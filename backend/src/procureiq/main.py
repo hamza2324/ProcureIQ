@@ -1,15 +1,19 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from procureiq.api import router
 from procureiq.config import Settings
 from procureiq.database import make_engine
+from procureiq.local_session import DesktopSessions
+from procureiq.worker import Worker
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -18,7 +22,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app):
+        worker = Worker(engine, settings)
+        worker.start()
         yield
+        worker.stop()
         engine.dispose()
 
     app = FastAPI(
@@ -27,12 +34,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
         description="Native-PDF procurement reconciliation, source evidence and controlled human review. Live AI and OCR are not enabled.",
     )
-    app.include_router(router(engine, settings))
+    desktop = DesktopSessions(engine, settings.desktop_mode, settings.desktop_trusted_clients)
+    app.include_router(desktop.router())
+    app.include_router(router(engine, settings, desktop))
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
+        allow_credentials=True,
     )
 
     @app.middleware("http")
@@ -57,7 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     return JSONResponse({"status": "not_ready"}, status_code=503)
                 if connection.execute(
                     text("SELECT version_num FROM alembic_version")
-                ).scalars().all() != ["0002"]:
+                ).scalars().all() != ["0003"]:
                     return JSONResponse({"status": "not_ready"}, status_code=503)
         except SQLAlchemyError:
             return JSONResponse({"status": "not_ready"}, status_code=503)
@@ -71,7 +81,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "document_processing": True,
             "live_ai": False,
             "authentication": True,
+            "desktop_mode": settings.desktop_mode,
+            "ocr": settings.ocr_enabled,
         }
+
+    static = Path(__file__).resolve().parents[3] / "apps/web/dist"
+    if static.is_dir():
+        app.mount("/ProcureIQ", StaticFiles(directory=static, html=True), name="web")
+
+    @app.get("/", include_in_schema=False)
+    def home():
+        return RedirectResponse("/ProcureIQ/#/app")
 
     return app
 
