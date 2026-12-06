@@ -159,7 +159,9 @@ def reconcile(documents, tolerance=Decimal("0.01")):
                         "PRICE_VARIANCE",
                         "Invoice unit price differs from order.",
                         [po.id, doc.id],
-                        (difference * Decimal(line["quantity"])).quantize(Decimal("0.01")),
+                        (difference * Decimal(line["quantity"])).quantize(
+                            Decimal("0.01"), rounding=ROUND_HALF_UP
+                        ),
                     )
     return {
         "status": "REVIEW_REQUIRED" if findings else "MATCHED",

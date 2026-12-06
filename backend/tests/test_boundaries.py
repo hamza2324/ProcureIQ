@@ -53,6 +53,17 @@ def test_multiple_receipts_and_partial_invoice():
     assert result["comparisons"][0]["received"] == "95"
 
 
+def test_price_difference_uses_explicit_half_up_rounding():
+    docs = [
+        record("purchase_order", "1"),
+        record("receipt", "1"),
+        record("invoice", "1", price="500.025"),
+    ]
+    result = reconcile(docs)
+    price = next(f for f in result["findings"] if f["code"] == "PRICE_VARIANCE")
+    assert price["amount"] == "0.03"
+
+
 @pytest.mark.parametrize(
     "change,code",
     [
