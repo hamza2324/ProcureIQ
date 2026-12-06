@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "matching",
+    "expected_status": "MATCHED",
+    "unsupported_amount": "0.00",
+    "pdf_count": 3,
+    "split": "development",
+    "layout_family": "labeled-pipe-v1"
+  },
+  {
+    "scenario": "overbilling",
+    "expected_status": "REVIEW_REQUIRED",
+    "unsupported_amount": "2500.00",
+    "pdf_count": 3,
+    "split": "development",
+    "layout_family": "labeled-pipe-v1"
+  },
+  {
+    "scenario": "partial_delivery",
+    "expected_status": "REVIEW_REQUIRED",
+    "unsupported_amount": "2500.00",
+    "pdf_count": 3,
+    "split": "development",
+    "layout_family": "labeled-pipe-v1"
+  },
+  {
+    "scenario": "incorrect_price",
+    "expected_status": "REVIEW_REQUIRED",
+    "unsupported_amount": "0.00",
+    "pdf_count": 3,
+    "split": "development",
+    "layout_family": "labeled-pipe-v1"
+  },
+  {
+    "scenario": "duplicate_invoice",
+    "expected_status": "REVIEW_REQUIRED",
+    "unsupported_amount": "50000.00",
+    "pdf_count": 4,
+    "split": "development",
+    "layout_family": "labeled-pipe-v1"
+  },
+  {
+    "scenario": "missing_receipt",
+    "expected_status": "REVIEW_REQUIRED",
+    "unsupported_amount": null,
+    "pdf_count": 2,
+    "split": "development",
+    "layout_family": "labeled-pipe-v1"
+  }
+]

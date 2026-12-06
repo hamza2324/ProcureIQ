@@ -1,0 +1,48 @@
+{
+  "scope": "development fixtures; one known layout family; no held-out claims",
+  "native_pdf_count": 18,
+  "scanned_png_count": 18,
+  "scenario_count": 6,
+  "status_checks_passed": 6,
+  "amount_checks_passed": 6,
+  "amount_checks_note": "Includes one not-applicable missing-document case; five numerical comparisons.",
+  "elapsed_seconds": 0.041521299979649484,
+  "results": [
+    {
+      "scenario": "matching",
+      "documents": 3,
+      "status_correct": true,
+      "unsupported_amount_correct": true
+    },
+    {
+      "scenario": "overbilling",
+      "documents": 3,
+      "status_correct": true,
+      "unsupported_amount_correct": true
+    },
+    {
+      "scenario": "partial_delivery",
+      "documents": 3,
+      "status_correct": true,
+      "unsupported_amount_correct": true
+    },
+    {
+      "scenario": "incorrect_price",
+      "documents": 3,
+      "status_correct": true,
+      "unsupported_amount_correct": true
+    },
+    {
+      "scenario": "duplicate_invoice",
+      "documents": 4,
+      "status_correct": true,
+      "unsupported_amount_correct": true
+    },
+    {
+      "scenario": "missing_receipt",
+      "documents": 2,
+      "status_correct": true,
+      "unsupported_amount_correct": true
+    }
+  ]
+}

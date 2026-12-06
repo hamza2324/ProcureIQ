@@ -2,10 +2,12 @@ from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from procureiq.api import router
 from procureiq.config import Settings
 from procureiq.database import make_engine
 
@@ -25,12 +27,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
         description="Foundation API. Procurement workflows are under implementation.",
     )
+    app.include_router(router(engine, settings))
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 
     @app.middleware("http")
     async def request_id(request: Request, call_next):
         response = await call_next(request)
         response.headers["X-Request-ID"] = str(uuid4())
         response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.get("/api/v1/health/live")
@@ -45,6 +55,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 tables = inspect(connection).get_table_names()
                 if not {"workspaces", "alembic_version"}.issubset(tables):
                     return JSONResponse({"status": "not_ready"}, status_code=503)
+                if connection.execute(
+                    text("SELECT version_num FROM alembic_version")
+                ).scalars().all() != ["0002"]:
+                    return JSONResponse({"status": "not_ready"}, status_code=503)
         except SQLAlchemyError:
             return JSONResponse({"status": "not_ready"}, status_code=503)
         return {"status": "ready"}
@@ -52,11 +66,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/v1/capabilities")
     def capabilities():
         return {
-            "stage": "foundation",
+            "stage": "native_pdf_vertical_slice",
             "financial_approval": False,
-            "document_processing": False,
+            "document_processing": True,
             "live_ai": False,
-            "authentication": False,
+            "authentication": True,
         }
 
     return app
