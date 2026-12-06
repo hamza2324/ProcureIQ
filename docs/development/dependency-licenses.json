@@ -20,9 +20,19 @@
     "license": "MIT"
   },
   {
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT"
+  },
+  {
     "name": "certifi",
     "version": "2026.11.20",
     "license": "MPL-2.0"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.3",
+    "license": "MIT"
   },
   {
     "name": "click",
@@ -32,14 +42,17 @@
   {
     "name": "colorama",
     "version": "0.4.6",
-    "license": [
-      "License :: OSI Approved :: BSD License"
-    ]
+    "license": null
   },
   {
     "name": "coverage",
     "version": "7.18.0",
     "license": "Apache-2.0"
+  },
+  {
+    "name": "distro",
+    "version": "1.9.0",
+    "license": "Apache License, Version 2.0"
   },
   {
     "name": "fastapi",
@@ -62,8 +75,18 @@
     "license": "BSD-3-Clause"
   },
   {
+    "name": "httpcore2",
+    "version": "2.18.0",
+    "license": "BSD-3-Clause"
+  },
+  {
     "name": "httpx",
     "version": "0.29.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.18.0",
     "license": "BSD-3-Clause"
   },
   {
@@ -74,6 +97,61 @@
   {
     "name": "iniconfig",
     "version": "2.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "jsonpatch",
+    "version": "1.48",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "jsonpointer",
+    "version": "3.12",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT"
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT"
+  },
+  {
+    "name": "langchain-core",
+    "version": "1.9.1",
+    "license": "MIT"
+  },
+  {
+    "name": "langchain-protocol",
+    "version": "0.0.22",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph",
+    "version": "1.2.25",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph-checkpoint",
+    "version": "4.3.2",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph-prebuilt",
+    "version": "1.1.3",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph-sdk",
+    "version": "0.4.14",
+    "license": "MIT"
+  },
+  {
+    "name": "langsmith",
+    "version": "0.16.8",
     "license": "MIT"
   },
   {
@@ -92,9 +170,24 @@
     "license": "Apache-2.0"
   },
   {
+    "name": "orjson",
+    "version": "3.13.0",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+  },
+  {
+    "name": "ormsgpack",
+    "version": "1.13.1",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
     "name": "packaging",
     "version": "26.4",
     "license": "Apache-2.0 OR BSD-2-Clause"
+  },
+  {
+    "name": "pillow",
+    "version": "12.3.0",
+    "license": "MIT-CMU"
   },
   {
     "name": "pluggy",
@@ -104,7 +197,7 @@
   {
     "name": "procureiq",
     "version": "0.1.0",
-    "license": []
+    "license": "AGPL-3.0-only"
   },
   {
     "name": "pydantic",
@@ -127,6 +220,11 @@
     "license": "BSD-2-Clause"
   },
   {
+    "name": "pymupdf",
+    "version": "1.28.2",
+    "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License"
+  },
+  {
     "name": "pytest",
     "version": "9.2.0",
     "license": "MIT"
@@ -142,9 +240,44 @@
     "license": "BSD-3-Clause"
   },
   {
+    "name": "python-multipart",
+    "version": "0.0.34",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.4",
+    "license": "MIT"
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT"
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "requests-toolbelt",
+    "version": "1.0.0",
+    "license": "Apache 2.0"
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT"
+  },
+  {
     "name": "ruff",
     "version": "0.17.6",
     "license": "MIT"
+  },
+  {
+    "name": "sniffio",
+    "version": "1.3.1",
+    "license": "MIT OR Apache-2.0"
   },
   {
     "name": "SQLAlchemy",
@@ -157,6 +290,16 @@
     "license": "BSD-3-Clause"
   },
   {
+    "name": "tenacity",
+    "version": "9.2.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5",
+    "license": "MIT"
+  },
+  {
     "name": "typing_extensions",
     "version": "4.16.0",
     "license": "PSF-2.0"
@@ -167,8 +310,33 @@
     "license": "MIT"
   },
   {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "license": "MIT"
+  },
+  {
+    "name": "uuid_utils",
+    "version": "0.20.0",
+    "license": "BSD-3-Clause"
+  },
+  {
     "name": "uvicorn",
     "version": "0.55.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "websockets",
+    "version": "17.4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "xxhash",
+    "version": "4.1.0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "name": "zstandard",
+    "version": "0.26.0",
     "license": "BSD-3-Clause"
   }
 ]
