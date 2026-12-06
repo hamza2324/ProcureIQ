@@ -1,0 +1,11 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    ports:
+      - '127.0.0.1:8001:8001'
+    volumes:
+      - procureiq-data:/app/data
+volumes:
+  procureiq-data:

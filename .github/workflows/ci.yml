@@ -15,3 +15,31 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest --cov=procureiq --cov-fail-under=90
       - run: uv build
+      - uses: actions/checkout@v4
+        with:
+          repository: hamza2324/agentguard
+          ref: 00fcf407e16689756770ae023878808f449460b9
+          path: data/agentguard-ref
+      - run: uv run python integrations/agentguard/evaluate.py --checkout data/agentguard-ref
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci --prefix apps/web
+      - run: npm run build --prefix apps/web
+      - run: npx --prefix apps/web playwright install --with-deps chromium
+      - name: Launch local application
+        run: |
+          mkdir -p data
+          uv run alembic upgrade head
+          uv run python -m procureiq.bootstrap --name 'CI acceptance' --output data/browser-access.txt
+          uv run uvicorn procureiq.main:app --host 127.0.0.1 --port 8001 > data/backend.log 2>&1 &
+          npm run dev --prefix apps/web -- --host 127.0.0.1 --port 5173 > data/frontend.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8001/api/v1/health/ready && curl -fsS http://127.0.0.1:5173/ProcureIQ/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: npx playwright test tests/workflow.spec.ts --workers=1 --reporter=line
+        working-directory: apps/web
